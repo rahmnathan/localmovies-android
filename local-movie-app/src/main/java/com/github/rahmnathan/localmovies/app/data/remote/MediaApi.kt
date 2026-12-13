@@ -297,7 +297,8 @@ class MediaApi @Inject constructor(
                 updatePosition = ""
             ),
             parent = parent.toAppParentMedia(),
-            favorite = favorite ?: false
+            favorite = favorite ?: false,
+            runtimeMinutes = media?.runtimeMinutes
         )
     }
 

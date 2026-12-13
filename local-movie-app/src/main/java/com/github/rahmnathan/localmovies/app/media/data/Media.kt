@@ -21,7 +21,8 @@ data class Media(
     val mediaViews: List<MediaView>? = null,
     val signedUrls: SignedUrls? = null,
     val parent: ParentMedia? = null,
-    val favorite: Boolean = false
+    val favorite: Boolean = false,
+    val runtimeMinutes: Int? = null
 ) : Serializable {
 
     /**
@@ -76,14 +77,14 @@ data class Media(
     }
 
     /**
-     * Get the media duration in seconds (from mediaViews).
-     * Duration is stored in milliseconds, so we convert to seconds.
-     * Returns null if no duration data is available.
+     * Get the media runtime in seconds: the OMDb runtime when known, otherwise the
+     * duration reported on the most recent view (the server stores view durations in seconds).
+     * Returns null if neither is available.
      */
     fun getDuration(): Long? {
+        runtimeMinutes?.takeIf { it > 0 }?.let { return it * 60L }
         val recentView = mediaViews?.maxByOrNull { it.updated }
-        val durationMs = recentView?.duration?.toLong() ?: return null
-        return durationMs / 1000
+        return recentView?.duration?.toLong()?.takeIf { it > 0 }
     }
 }
 
