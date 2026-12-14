@@ -4,7 +4,11 @@ apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 apply plugin: 'dagger.hilt.android.plugin'
 
 android {
-    compileSdk 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId "rahm.nathan.localmovies"
@@ -15,12 +19,6 @@ android {
         def buildNumber = env['BUILD_NUMBER']
         versionName buildNumber ? "4." + buildNumber : "1"
         versionCode buildNumber ? 400 + buildNumber.toInteger() : 1
-
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
-            }
-        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
@@ -33,9 +31,6 @@ android {
         }
     }
     productFlavors {
-    }
-    defaultConfig {
-        multiDexEnabled true
     }
     kotlin {
         compilerOptions {
@@ -79,7 +74,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     // Firebase
-    implementation 'com.google.firebase:firebase-messaging:25.0.1'
+    implementation 'com.google.firebase:firebase-messaging:26.0.3'
 
     if (localmovieApiClientVersion) {
         implementation "com.github.rahmnathan.localmovie:localmovie-api-client:${localmovieApiClientVersion}"
@@ -88,15 +83,12 @@ dependencies {
     }
 
     // AndroidX Core
-    implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'com.google.android.material:material:1.13.0'
-    implementation 'androidx.mediarouter:mediarouter:1.8.1'
-    implementation "androidx.recyclerview:recyclerview:1.4.0"
-    implementation "androidx.annotation:annotation:1.9.1"
-    implementation "androidx.constraintlayout:constraintlayout:2.2.1"
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.mediarouter:mediarouter:1.9.0'
+    implementation "androidx.annotation:annotation:1.11.0"
 
     // Compose BOM
-    def composeBom = platform('androidx.compose:compose-bom:2026.02.00')
+    def composeBom = platform('androidx.compose:compose-bom:2026.12.00')
     implementation composeBom
     androidTestImplementation composeBom
 
@@ -105,62 +97,58 @@ dependencies {
     implementation 'androidx.compose.ui:ui-tooling-preview'
     implementation 'androidx.compose.material3:material3'
     implementation 'androidx.compose.material:material-icons-extended'
-    implementation 'androidx.activity:activity-compose:1.12.4'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0'
-    implementation 'androidx.navigation:navigation-compose:2.9.7'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1'
+    implementation 'androidx.navigation:navigation-compose:2.10.2'
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
     // Hilt
-    implementation 'com.google.dagger:hilt-android:2.58'
-    ksp 'com.google.dagger:hilt-compiler:2.58'
+    implementation 'com.google.dagger:hilt-android:2.61'
+    ksp 'com.google.dagger:hilt-compiler:2.61'
     // Workaround for Kotlin 2.3.0 compatibility with Hilt (https://github.com/google/dagger/issues/5059)
-    ksp 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.0'
-    implementation 'androidx.hilt:hilt-navigation-compose:1.3.0'
+    ksp 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0'
+    implementation 'androidx.hilt:hilt-navigation-compose:1.4.0'
     compileOnly group: 'javax.annotation', name: 'javax.annotation-api', version: '1.3.2'
 
     // Coroutines
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0'
 
     // Lifecycle
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0'
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.10.0'
-    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.11.1'
 
     // Coil for image loading
-    implementation 'io.coil-kt.coil3:coil-compose:3.3.0'
-    implementation 'io.coil-kt.coil3:coil-network-okhttp:3.3.0'
+    implementation 'io.coil-kt.coil3:coil-compose:3.7.0'
+    implementation 'io.coil-kt.coil3:coil-network-okhttp:3.7.0'
 
     // DataStore
-    implementation 'androidx.datastore:datastore-preferences:1.2.0'
+    implementation 'androidx.datastore:datastore-preferences:1.3.0'
 
 
     // Room with ktx for coroutines
-    def room_version = "2.8.4"
-    implementation "androidx.room:room-runtime:$room_version"
-    implementation "androidx.room:room-ktx:$room_version"
-    ksp "androidx.room:room-compiler:$room_version"
 
     // Google Cast
-    implementation 'com.google.android.gms:play-services-cast-framework:22.3.0'
+    implementation 'com.google.android.gms:play-services-cast-framework:23.0.0'
 
     // Media3 ExoPlayer
-    def media3_version = "1.9.2"
+    def media3_version = "1.11.1"
     implementation "androidx.media3:media3-exoplayer:$media3_version"
     implementation "androidx.media3:media3-ui:$media3_version"
     implementation "androidx.media3:media3-exoplayer-hls:$media3_version"
     implementation "androidx.media3:media3-common:$media3_version"
 
     // Other
-    implementation 'com.google.guava:guava:33.5.0-jre'
-    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation 'com.google.guava:guava:33.8.0-jre'
+    implementation 'com.google.code.gson:gson:2.15.0'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
     // Testing
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2'
-    testImplementation 'io.mockk:mockk:1.13.17'
-    testImplementation 'app.cash.turbine:turbine:1.2.0'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
+    testImplementation 'io.mockk:mockk:1.14.13'
+    testImplementation 'app.cash.turbine:turbine:1.2.1'
 }
 
 googleServices { disableVersionCheck = false }
